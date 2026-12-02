@@ -1,0 +1,12 @@
+# Efficiency
+
+| Area                | What is done                                                                                                                                   | Where                                                                              |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Provider calls      | OpenAQ and Open-Meteo fetched in parallel; strict timeouts (OpenAQ 6 s, Open-Meteo 8 s, geocoding 5 s)                                         | [`server/air.ts`](server/air.ts), [`server/upstream.ts`](server/upstream.ts)       |
+| Server cache        | Air responses cached per ~1 km cell for 10 minutes (size-capped TTL cache)                                                                     | [`server/cache.ts`](server/cache.ts)                                               |
+| CDN cache           | `/api/air` sends `s-maxage=300`; place search `s-maxage=86400`; hashed assets cached for a year                                                | [`server/handlers.ts`](server/handlers.ts), [`vercel.json`](vercel.json)           |
+| AI cost and latency | Gemini only on user action (read routine, explain); Flash-Lite models with 12–15 s per-model timeouts; deterministic fallback avoids retries   | [`server/gemini.ts`](server/gemini.ts)                                             |
+| Abuse limits        | 60 data and 10 AI requests per minute per client                                                                                               | [`server/rateLimit.ts`](server/rateLimit.ts)                                       |
+| Computation         | Pure engine memoised with `useMemo`; Khidki planner runs 16 day-scenarios of 48 hourly steps (exact exponential solution, no small time steps) | [`shared/indoor.ts`](shared/indoor.ts), [`client/src/App.tsx`](client/src/App.tsx) |
+| Area alerts         | Re-checks air only when the user enters a new ~5 km area                                                                                       | [`shared/areaAlert.ts`](shared/areaAlert.ts)                                       |
+| Bundle              | No UI framework beyond React, no chart library (hand-written SVG); about 111 kB gzipped JavaScript                                             | `npm run build`                                                                    |

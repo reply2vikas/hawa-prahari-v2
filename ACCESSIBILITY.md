@@ -1,0 +1,15 @@
+# Accessibility
+
+Target: WCAG 2.2 AA.
+
+| Need             | How it is met                                                                                                                                                          | Where                                                                            |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Structure        | Landmarks (`header`, `main`, `footer`), one `h1`, ordered headings, each section labelled by its heading                                                               | [`client/src/App.tsx`](client/src/App.tsx)                                       |
+| Keyboard         | Native buttons, inputs and `details`; skip link; visible 3 px focus ring                                                                                               | [`client/src/styles.css`](client/src/styles.css)                                 |
+| Screen readers   | Every control has a label; status messages in `role="status"`, problems and alerts in `role="alert"`; toggles use `aria-pressed`; remove buttons name what they remove | components in [`client/src/components/`](client/src/components)                  |
+| Charts           | Each SVG chart has a text label and an equivalent data table                                                                                                           | [`client/src/components/Chart.tsx`](client/src/components/Chart.tsx)             |
+| Colour           | Never the only signal: text badges (Measured, Model estimate, Calculated), legends, dashed lines; dark-mode palette                                                    | [`client/src/styles.css`](client/src/styles.css)                                 |
+| Touch and motor  | Targets at least 44 px                                                                                                                                                 | [`client/src/styles.css`](client/src/styles.css)                                 |
+| Language         | Hindi text marked `lang="hi"`; explanations available in Hindi                                                                                                         | [`client/src/components/Explanation.tsx`](client/src/components/Explanation.tsx) |
+| Motion and print | `prefers-reduced-motion` respected; print stylesheet                                                                                                                   | [`client/src/styles.css`](client/src/styles.css)                                 |
+| Verification     | axe-core runs on the full loaded app in the test suite with 0 violations; contrast checked by hand because jsdom cannot compute it                                     | [`client/src/App.test.tsx`](client/src/App.test.tsx)                             |
